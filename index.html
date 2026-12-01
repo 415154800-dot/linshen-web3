@@ -3,461 +3,456 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>林深用AI造物 | LINSHEN AI LAB - AI 视觉交互与自动化实验室</title>
+  <title>林深用AI造物 | LINSHEN AI LAB — 顶级AI视觉交互与自动化实验室</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
-
     :root {
-      --bg-dark: #050608;
-      --card-bg: rgba(15, 18, 26, 0.72);
-      --accent-cyan: #22d3ee;
-      --accent-purple: #818cf8;
+      --bg-void: #030407;
+      --surface: rgba(12, 15, 24, 0.78);
+      --cyan: #22d3ee;
+      --indigo: #818cf8;
+      --purple: #c084fc;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
-      background-color: var(--bg-dark);
+      background-color: var(--bg-void);
       color: #f8fafc;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .font-mono {
-      font-family: 'JetBrains Mono', monospace;
+    .font-display { font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* 顶级微噪点质感层 */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    .bg-grid {
-      background-size: 44px 44px;
-      background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-    }
-
-    .aurora-glow {
-      background: radial-gradient(circle at 50% -10%, rgba(99, 102, 241, 0.25) 0%, rgba(34, 211, 238, 0.1) 35%, transparent 70%);
-    }
-
-    .glass-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    /* 聚光灯玻璃拟态卡片 */
+    .spotlight-card {
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
       position: relative;
       overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
     }
 
-    .glass-card::before {
+    .spotlight-card::before {
       content: "";
       position: absolute;
       inset: 0;
-      border-radius: inherit;
-      padding: 1px;
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.45), rgba(129, 140, 248, 0.15), rgba(255, 255, 255, 0.04));
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0.45;
-      transition: opacity 0.35s ease;
+      background: radial-gradient(500px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), rgba(34, 211, 238, 0.14), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
       pointer-events: none;
     }
 
-    .glass-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(34, 211, 238, 0.4);
-      box-shadow: 0 22px 45px -15px rgba(0, 0, 0, 0.8), 0 0 28px -5px rgba(34, 211, 238, 0.18);
+    .spotlight-card:hover::before { opacity: 1; }
+
+    .spotlight-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.35);
+      box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.85), 0 0 30px -8px rgba(129, 140, 248, 0.25);
     }
 
-    .glass-card:hover::before {
-      opacity: 1;
-    }
-
-    .text-gradient {
-      background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 50%, #22d3ee 100%);
+    /* 钛金属流光渐变标题 */
+    .hero-gradient-text {
+      background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 38%, #38bdf8 72%, #c084fc 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
+    /* 3D 晶体悬浮呼吸动效 */
+    @keyframes float-cube {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1deg); }
     }
-    .status-dot {
-      animation: pulse-dot 2s infinite ease-in-out;
-    }
+    .cube-float { animation: float-cube 5s ease-in-out infinite; }
   </style>
 </head>
-<body class="bg-grid min-h-screen relative">
+<body class="min-h-screen relative selection:bg-cyan-400 selection:text-black">
 
-  <div class="aurora-glow fixed inset-0 pointer-events-none z-0"></div>
+  <!-- 动态粒子光场画布 -->
+  <canvas id="particleCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+  <!-- 胶片颗粒质感层 -->
+  <div class="noise-overlay"></div>
+  <!-- 顶部极光 -->
+  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-gradient-to-b from-indigo-600/20 via-cyan-500/10 to-transparent blur-[110px] pointer-events-none z-0"></div>
 
   <!-- 导航栏 -->
-  <header class="sticky top-0 z-40 border-b border-white/5 bg-[#050608]/80 backdrop-blur-xl">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-[#0b0e14] border border-cyan-500/30 flex items-center justify-center shadow-lg shadow-cyan-500/15">
-          <svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <header class="sticky top-0 z-40 border-b border-white/[0.06] bg-[#030407]/80 backdrop-blur-2xl">
+    <div class="max-w-6xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <!-- 1:1 复刻等距 3D 霓虹芯片立方体 Logo -->
+        <div class="w-10 h-10 rounded-xl bg-[#080b12] border border-cyan-400/30 flex items-center justify-center shadow-[0_0_20px_rgba(34,211,238,0.2)] group-hover:border-cyan-400/60 transition">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="lsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#22d3ee" />
-                <stop offset="100%" stop-color="#818cf8" />
+              <linearGradient id="neonCyan" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22d3ee"/>
+                <stop offset="100%" stop-color="#3b82f6"/>
+              </linearGradient>
+              <linearGradient id="neonPurple" x1="64" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#c084fc"/>
+                <stop offset="100%" stop-color="#6366f1"/>
               </linearGradient>
             </defs>
-            <path d="M8 6V24H18" stroke="url(#lsGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M24 10C24 8.34315 22.6569 7 21 7H16C14.3431 7 13 8.34315 13 10V13.5C13 15.1569 14.3431 16.5 16 16.5H21C22.6569 16.5 24 17.8431 24 19.5V23C24 24.6569 22.6569 26 21 26H14" stroke="url(#lsGrad)" stroke-width="3" stroke-linecap="round"/>
+            <!-- 外层等距六边形晶体框 -->
+            <polygon points="32,6 54,19 54,45 32,58 10,45 10,19" fill="#0d1322" stroke="url(#neonCyan)" stroke-width="2"/>
+            <!-- 左侧 3D L 晶体柱 -->
+            <polygon points="16,21 23,17 23,39 33,45 26,49 16,43" fill="url(#neonCyan)" fill-opacity="0.35" stroke="#67e8f9" stroke-width="1.5"/>
+            <!-- 右侧 3D S 晶体折面 -->
+            <polygon points="30,14 48,24 41,28 30,22 30,29 48,39 36,46 29,42 40,36 25,27 25,17" fill="url(#neonPurple)" fill-opacity="0.45" stroke="#e879f9" stroke-width="1.5"/>
+            <!-- 中心芯片内核 -->
+            <polygon points="32,28 37,31 32,34 27,31" fill="#22d3ee"/>
           </svg>
         </div>
-        <div class="flex flex-col">
-          <span class="font-bold tracking-wide text-sm md:text-base leading-none">林深用AI造物</span>
-          <span class="text-[10px] font-mono text-cyan-400 tracking-widest mt-1">LINSHEN AI LAB</span>
+        <div>
+          <div class="font-bold tracking-wider text-sm md:text-base text-white leading-none">林深用AI造物</div>
+          <div class="text-[10px] font-mono text-cyan-400/90 tracking-[0.22em] mt-1">LINSHEN AI LAB</div>
         </div>
-      </div>
+      </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm text-slate-400">
-        <a href="#works" class="hover:text-white transition">精选造物</a>
-        <a href="#pricing" class="hover:text-white transition">交付与报价</a>
-        <a href="#workflow" class="hover:text-white transition">合作流程</a>
+      <nav class="hidden md:flex items-center gap-8 text-xs font-medium tracking-wider text-slate-400">
+        <a href="#capabilities" class="hover:text-cyan-300 transition">全栈造物能力</a>
+        <a href="#works" class="hover:text-cyan-300 transition">精选案例库</a>
+        <a href="#pricing" class="hover:text-cyan-300 transition">透明报价</a>
       </nav>
 
-      <button onclick="openModal('联系主理人 · 林深用AI造物')" class="px-4 py-2 rounded-lg bg-gradient-to-r from-cyan-400 to-indigo-500 text-black font-bold text-xs md:text-sm hover:opacity-90 transition shadow-lg shadow-cyan-500/20">
-        立即联系
+      <button onclick="openModal('联系主理人 · 林深用AI造物')" class="px-4 py-2 rounded-lg bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-500 text-black font-bold text-xs tracking-wide hover:brightness-110 transition shadow-[0_0_20px_rgba(34,211,238,0.3)]">
+        预约沟通
       </button>
     </div>
   </header>
 
-  <!-- Hero 首屏视觉区 -->
-  <main class="relative z-10 max-w-6xl mx-auto px-6 pt-16 md:pt-24 pb-24">
-    <div class="text-center max-w-3xl mx-auto">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs font-mono mb-8">
-        <span class="w-2 h-2 rounded-full bg-cyan-400 status-dot"></span>
-        <span>小红书 · 视频号 · 闲鱼 全网同名：林深用AI造物</span>
+  <main class="relative z-10 max-w-6xl mx-auto px-5 md:px-8 pt-14 md:pt-24 pb-28">
+
+    <!-- Hero 首屏视觉区（修复移动端断行 + 强化3D视觉徽标） -->
+    <section class="text-center max-w-4xl mx-auto">
+      <!-- 顶部动态全网同步标识 -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md text-[11px] font-mono text-slate-300 mb-8">
+        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+        <span>小红书 · 视频号 · 闲鱼 全网同名：<strong class="text-cyan-300 font-semibold">林深用AI造物</strong></span>
       </div>
 
-      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6">
-        用 AI 把你的想法变成<br />
-        <span class="text-gradient">高颜值网页与本地提效神器</span>
+      <!-- 中央 3D 晶体微章展示（与你的头像 100% 呼应） -->
+      <div class="w-20 h-20 mx-auto mb-7 cube-float relative flex items-center justify-center">
+        <div class="absolute inset-0 bg-gradient-to-tr from-cyan-500/30 to-purple-500/30 rounded-full blur-xl"></div>
+        <svg class="relative z-10 w-20 h-20 drop-shadow-[0_0_15px_rgba(34,211,238,0.45)]" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="40,6 70,23 70,57 40,74 10,57 10,23" fill="#070a12" stroke="url(#neonCyan)" stroke-width="2"/>
+          <polygon points="40,12 64,26 64,54 40,68 16,54 16,26" fill="url(#neonPurple)" fill-opacity="0.12" stroke="url(#neonPurple)" stroke-width="1" stroke-dasharray="3 3"/>
+          <polygon points="21,26 29,21 29,49 42,56 34,61 21,53" fill="url(#neonCyan)" fill-opacity="0.45" stroke="#67e8f9" stroke-width="1.8"/>
+          <polygon points="38,18 60,30 51,35 38,28 38,37 60,49 45,58 36,53 50,45 31,34 31,22" fill="url(#neonPurple)" fill-opacity="0.55" stroke="#e879f9" stroke-width="1.8"/>
+          <polygon points="40,36 46,39.5 40,43 34,39.5" fill="#ffffff"/>
+        </svg>
+      </div>
+
+      <!-- 精准排版大标题：彻底解决移动端单字换行 -->
+      <h1 class="font-display text-[28px] sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.22] mb-6">
+        用 AI 造就<span class="hero-gradient-text">高定交互网页</span><br />
+        <span class="hero-gradient-text">商业视觉与自动化神器</span>
       </h1>
 
-      <p class="text-slate-400 text-base md:text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
-        拒绝廉价感与复杂套路。融合前沿暗黑数字美学与 AI 极速工程能力，为独立创作者、工作室与高效能个体提供可落地的交互网页与自动化小工具。
+      <p class="text-slate-400 text-sm sm:text-base md:text-lg font-light leading-relaxed max-w-2xl mx-auto mb-10 px-2">
+        不止于写代码。融合 Web3 级暗黑数字美学与 AI 全栈工程力，为创作者、品牌方与高效能团队交付<span class="text-slate-200 font-medium">旗舰官网、商业海报/AI视频、以及纯本地提效桌面软件</span>。
       </p>
 
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="#pricing" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white text-black font-bold text-sm hover:bg-cyan-300 transition shadow-xl shadow-white/10">
-          查看定制与同款报价
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-md sm:max-w-none mx-auto">
+        <a href="#pricing" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white text-black font-bold text-sm tracking-wide hover:bg-cyan-300 transition shadow-[0_10px_30px_rgba(255,255,255,0.15)]">
+          查看全系服务报价
         </a>
-        <a href="#works" class="w-full sm:w-auto px-8 py-3.5 rounded-xl glass-card text-white font-semibold text-sm hover:bg-white/5 transition">
-          浏览造物案例库 ↓
+        <a href="#capabilities" class="w-full sm:w-auto px-8 py-3.5 rounded-xl spotlight-card text-slate-200 font-semibold text-sm hover:text-white transition">
+          探索 4 大造物矩阵 ↓
         </a>
       </div>
-    </div>
+    </section>
 
-    <!-- 核心指标背书栏 -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-20">
-      <div class="glass-card rounded-2xl p-5 text-center">
-        <div class="text-2xl md:text-3xl font-extrabold font-mono text-white">30<span class="text-cyan-400 text-lg">min</span></div>
-        <div class="text-xs text-slate-400 mt-1">同款模板极速改版交付</div>
-      </div>
-      <div class="glass-card rounded-2xl p-5 text-center">
-        <div class="text-2xl md:text-3xl font-extrabold font-mono text-white">100<span class="text-cyan-400 text-lg">%</span></div>
-        <div class="text-xs text-slate-400 mt-1">完整源码 / 本地安装包交付</div>
-      </div>
-      <div class="glass-card rounded-2xl p-5 text-center">
-        <div class="text-2xl md:text-3xl font-extrabold font-mono text-white">0<span class="text-cyan-400 text-lg">成本</span></div>
-        <div class="text-xs text-slate-400 mt-1">免费托管上线 · 无需服务器</div>
-      </div>
-      <div class="glass-card rounded-2xl p-5 text-center">
-        <div class="text-2xl md:text-3xl font-extrabold font-mono text-white">24<span class="text-cyan-400 text-lg">h</span></div>
-        <div class="text-xs text-slate-400 mt-1">专属深度定制闪电出 Demo</div>
-      </div>
-    </div>
-
-    <!-- 精选作品展示区（升级版带精致 UI 预览图） -->
-    <section id="works" class="mt-28">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+    <!-- 4 大核心业务矩阵（补齐：网站 + 海报视频 + 自动化工具 + 源码资产） -->
+    <section id="capabilities" class="mt-28">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
         <div>
-          <span class="text-cyan-400 font-mono text-xs tracking-widest uppercase">LINSHEN WORKS</span>
-          <h2 class="text-2xl md:text-3xl font-bold mt-1">小红书热门同款造物</h2>
+          <div class="text-cyan-400 font-mono text-xs tracking-[0.25em] uppercase mb-2">CAPABILITIES MATRIX</div>
+          <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight">全栈 AI 造物业务矩阵</h2>
         </div>
-        <p class="text-slate-400 text-sm mt-2 md:mt-0">点击下方任意卡片，获取视频同款源码或预约 1v1 改版</p>
+        <p class="text-slate-400 text-xs md:text-sm mt-2 md:mt-0">从视觉包装到效率工具，一站式解决个人与商业数字基建</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- 业务 01：高定网页与交互名片 -->
+        <div class="spotlight-card rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-mono text-xs font-semibold">01 · WEB & INTERACTION</span>
+              <span class="font-mono text-xs text-slate-500">HTML5 / 3D动效</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2.5">高定交互官网 & 创作者数字名片</h3>
+            <p class="text-slate-400 text-xs md:text-sm leading-relaxed mb-6">
+              告别廉价套壳模板。打造具备玻璃拟态、动态粒子背景与丝滑交互的品牌官网、项目落地页及个人作品集，支持手机/电脑双端自适应与免费极速托管上线。
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs">
+            <span class="text-slate-400">交付周期：<strong class="text-white">30分钟 – 24小时</strong></span>
+            <button onclick="openModal('咨询【01. 高定交互官网/名片】')" class="text-cyan-400 font-semibold hover:text-cyan-300">了解详情 →</button>
+          </div>
+        </div>
+
+        <!-- 业务 02：商业海报与 AI 创意视频 -->
+        <div class="spotlight-card rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-md bg-purple-500/10 border border-purple-500/30 text-purple-300 font-mono text-xs font-semibold">02 · VISUAL & MOTION</span>
+              <span class="font-mono text-xs text-slate-500">AI海报 / 宣传视频</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2.5">商业级 AI 视觉海报 & 产品创意短视频</h3>
+            <p class="text-slate-400 text-xs md:text-sm leading-relaxed mb-6">
+              运用前沿生成式视觉工作流，定制高辨识度品牌主视觉海报、小红书爆款吸睛封面、产品质感渲染图及 15–60 秒科技感动态宣传视频，让视觉直接拉高转化率。
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs">
+            <span class="text-slate-400">输出标准：<strong class="text-white">4K超清图 / 60帧无损视频</strong></span>
+            <button onclick="openModal('咨询【02. AI视觉海报与动态视频】')" class="text-purple-400 font-semibold hover:text-purple-300">预约视觉定制 →</button>
+          </div>
+        </div>
+
+        <!-- 业务 03：本地自动化提效工具 -->
+        <div class="spotlight-card rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono text-xs font-semibold">03 · AUTOMATION TOOLS</span>
+              <span class="font-mono text-xs text-slate-500">Windows .EXE / 脚本</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2.5">定制本地自动化提效软件 & 桌面小工具</h3>
+            <p class="text-slate-400 text-xs md:text-sm leading-relaxed mb-6">
+              把每天重复枯燥的电脑操作交给程序。定制文件批量重命名整理、表格自动清洗拆分、桌面悬浮效率看板、网页状态自动监控等纯本地运行 `.exe` 工具，双击即用不泄露隐私。
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs">
+            <span class="text-slate-400">运行环境：<strong class="text-white">纯本地免配置 · 永久买断</strong></span>
+            <button onclick="openModal('咨询【03. 定制本地自动化工具】')" class="text-emerald-400 font-semibold hover:text-emerald-300">发需求评估 →</button>
+          </div>
+        </div>
+
+        <!-- 业务 04：同款源码与 AI 提示词资产 -->
+        <div class="spotlight-card rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono text-xs font-semibold">04 · SOURCE & PROMPTS</span>
+              <span class="font-mono text-xs text-slate-500">闲鱼24h自动发货</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2.5">视频同款现成源码包 & 商业级提示词库</h3>
+            <p class="text-slate-400 text-xs md:text-sm leading-relaxed mb-6">
+              小红书与视频号演示过的所有网页模板、桌面小工具成品及调教好的商业出图/写代码提示词，全部打包上架闲鱼自动发货，附带保姆级修改教程，拿到手就能用。
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs">
+            <span class="text-slate-400">获取方式：<strong class="text-white">闲鱼搜「林深用AI造物」</strong></span>
+            <button onclick="openModal('获取【04. 视频同款源码与提示词】')" class="text-amber-400 font-semibold hover:text-amber-300">去闲鱼看看 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 精选案例展示区 -->
+    <section id="works" class="mt-28">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div>
+          <div class="text-cyan-400 font-mono text-xs tracking-[0.25em] uppercase mb-2">SELECTED SHOWCASE</div>
+          <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight">近期标杆造物演示</h2>
+        </div>
+        <p class="text-slate-400 text-xs md:text-sm mt-2 md:mt-0">所有案例均支持拿同款源码或按你的品牌 1v1 深度定制</p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-6">
-        <!-- 作品 1：内置高级数字名片 UI 预览图 -->
-        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group">
+        <!-- 案例 1 -->
+        <div class="spotlight-card rounded-2xl p-5 flex flex-col justify-between group">
           <div>
-            <div class="h-44 rounded-xl bg-[#070a12] border border-white/10 mb-5 relative overflow-hidden flex flex-col justify-between p-3.5">
-              <!-- 微缩浏览器窗口预览 -->
-              <svg class="absolute inset-0 w-full h-full opacity-90 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <radialGradient id="g1" cx="50%" cy="20%" r="70%">
-                    <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28"/>
-                    <stop offset="100%" stop-color="#070a12" stop-opacity="0"/>
-                  </radialGradient>
-                </defs>
-                <rect width="360" height="180" fill="url(#g1)"/>
-                <!-- 模拟顶部栏 -->
-                <circle cx="20" cy="18" r="3" fill="#ef4444" fill-opacity="0.7"/>
-                <circle cx="30" cy="18" r="3" fill="#eab308" fill-opacity="0.7"/>
-                <circle cx="40" cy="18" r="3" fill="#22c55e" fill-opacity="0.7"/>
-                <!-- 模拟名片核心玻璃框 -->
-                <rect x="45" y="38" width="270" height="112" rx="12" fill="#0f172a" fill-opacity="0.85" stroke="#22d3ee" stroke-opacity="0.35"/>
-                <circle cx="88" cy="78" r="18" fill="url(#lsGrad)" fill-opacity="0.3" stroke="#22d3ee" stroke-width="1.5"/>
-                <rect x="120" y="64" width="95" height="9" rx="4.5" fill="#f8fafc" fill-opacity="0.9"/>
-                <rect x="120" y="80" width="145" height="6" rx="3" fill="#94a3b8" fill-opacity="0.5"/>
-                <!-- 模拟标签与按钮 -->
-                <rect x="68" y="112" width="65" height="20" rx="6" fill="#22d3ee" fill-opacity="0.2" stroke="#22d3ee" stroke-opacity="0.4"/>
-                <rect x="142" y="112" width="65" height="20" rx="6" fill="#818cf8" fill-opacity="0.2" stroke="#818cf8" stroke-opacity="0.4"/>
-                <rect x="216" y="112" width="76" height="20" rx="6" fill="#22d3ee"/>
+            <div class="h-44 rounded-xl bg-[#060911] border border-white/10 mb-5 relative overflow-hidden p-3.5 flex flex-col justify-between">
+              <svg class="absolute inset-0 w-full h-full opacity-90 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 360 180" fill="none">
+                <rect x="36" y="28" width="288" height="124" rx="12" fill="#0d1323" stroke="#22d3ee" stroke-opacity="0.4"/>
+                <circle cx="82" cy="72" r="20" fill="#22d3ee" fill-opacity="0.18" stroke="#22d3ee" stroke-width="1.5"/>
+                <rect x="116" y="58" width="110" height="10" rx="5" fill="#f8fafc"/>
+                <rect x="116" y="76" width="165" height="7" rx="3.5" fill="#94a3b8" fill-opacity="0.5"/>
+                <rect x="62" y="112" width="72" height="22" rx="6" fill="#22d3ee" fill-opacity="0.22"/>
+                <rect x="144" y="112" width="72" height="22" rx="6" fill="#818cf8" fill-opacity="0.22"/>
+                <rect x="226" y="112" width="72" height="22" rx="6" fill="#22d3ee"/>
               </svg>
-
-              <div class="relative z-10 flex justify-between items-center">
-                <span class="text-[10px] font-mono px-2.5 py-0.5 rounded bg-black/70 backdrop-blur border border-cyan-500/30 text-cyan-300">HTML5 · 单文件</span>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-black/70 text-slate-300">NO.01</span>
+              <div class="relative z-10 flex justify-between">
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-black/80 text-cyan-300 border border-cyan-500/30">WEB · 数字名片</span>
+                <span class="text-[10px] font-mono text-slate-400">#01</span>
               </div>
-              <div class="relative z-10 bg-black/70 backdrop-blur-md rounded-lg p-2.5 border border-white/10">
+              <div class="relative z-10 bg-black/75 backdrop-blur-md p-2.5 rounded-lg border border-white/10">
                 <div class="text-xs font-bold text-white">暗黑极客个人主页 & 作品集</div>
-                <div class="text-[10px] text-slate-400 mt-0.5">微光边框 · 玻璃拟态 · 一键复制微信号</div>
               </div>
             </div>
-
-            <h3 class="text-lg font-bold mb-2">独立创作者数字名片</h3>
-            <p class="text-slate-400 text-xs leading-relaxed mb-6">
-              专为设计师、摄影师、咨询师及自媒体博主打造。将你的代表作、报价与联系方式浓缩进一个高级感链接，彻底告别简陋图文名片。
-            </p>
+            <p class="text-slate-400 text-xs leading-relaxed mb-5">集成作品展示、报价体系与一键拉起微信加好友功能，自由职业者与工作室接单名片。</p>
           </div>
-          <button onclick="openModal('获取【独立创作者数字名片】同款')" class="w-full py-2.5 rounded-lg border border-white/10 hover:border-cyan-400/50 hover:bg-cyan-400/10 text-xs font-semibold transition">
-            获取同款 / 预约改版 →
+          <button onclick="openModal('获取【案例01：暗黑极客个人主页】同款')" class="w-full py-2.5 rounded-lg bg-white/[0.05] hover:bg-cyan-400 hover:text-black text-xs font-bold transition">
+            获取同款 / 定制改版
           </button>
         </div>
 
-        <!-- 作品 2：内置桌面悬浮时钟/效率工具 UI 预览图 -->
-        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group">
+        <!-- 案例 2 -->
+        <div class="spotlight-card rounded-2xl p-5 flex flex-col justify-between group">
           <div>
-            <div class="h-44 rounded-xl bg-[#070a12] border border-white/10 mb-5 relative overflow-hidden flex flex-col justify-between p-3.5">
-              <!-- 微缩桌面悬浮工具界面 -->
-              <svg class="absolute inset-0 w-full h-full opacity-90 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <radialGradient id="g2" cx="50%" cy="30%" r="70%">
-                    <stop offset="0%" stop-color="#818cf8" stop-opacity="0.32"/>
-                    <stop offset="100%" stop-color="#070a12" stop-opacity="0"/>
-                  </radialGradient>
-                </defs>
-                <rect width="360" height="180" fill="url(#g2)"/>
-                <!-- 网格装饰线 -->
-                <path d="M0 90H360M180 0V180" stroke="#818cf8" stroke-opacity="0.1" stroke-dasharray="4 4"/>
-                <!-- 悬浮透明小组件框 -->
-                <rect x="65" y="36" width="230" height="106" rx="16" fill="#0d101b" fill-opacity="0.9" stroke="#a78bfa" stroke-opacity="0.5"/>
-                <!-- 模拟发光数字时钟 25:00 -->
-                <text x="180" y="92" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-weight="bold" font-size="32" letter-spacing="3">25:00</text>
-                <!-- 进度条 -->
-                <rect x="95" y="108" width="170" height="5" rx="2.5" fill="#1e293b"/>
-                <rect x="95" y="108" width="118" height="5" rx="2.5" fill="url(#lsGrad)"/>
-                <!-- 底部控制圆点 -->
-                <circle cx="164" cy="126" r="4" fill="#818cf8"/>
-                <circle cx="180" cy="126" r="4" fill="#22d3ee"/>
-                <circle cx="196" cy="126" r="4" fill="#475569"/>
+            <div class="h-44 rounded-xl bg-[#060911] border border-white/10 mb-5 relative overflow-hidden p-3.5 flex flex-col justify-between">
+              <svg class="absolute inset-0 w-full h-full opacity-90 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 360 180" fill="none">
+                <rect x="44" y="26" width="120" height="128" rx="10" fill="#130d24" stroke="#c084fc" stroke-opacity="0.5"/>
+                <circle cx="104" cy="74" r="26" stroke="#c084fc" stroke-width="2" stroke-dasharray="4 3"/>
+                <rect x="64" y="114" width="80" height="8" rx="4" fill="#e9d5ff"/>
+                <rect x="182" y="26" width="134" height="58" rx="10" fill="#0d1726" stroke="#22d3ee" stroke-opacity="0.4"/>
+                <rect x="182" y="96" width="134" height="58" rx="10" fill="#0d1726" stroke="#818cf8" stroke-opacity="0.4"/>
+                <path d="M198 135 L225 115 L252 126 L296 106" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
               </svg>
-
-              <div class="relative z-10 flex justify-between items-center">
-                <span class="text-[10px] font-mono px-2.5 py-0.5 rounded bg-black/70 backdrop-blur border border-purple-500/30 text-purple-300">Desktop EXE</span>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-black/70 text-slate-300">NO.02</span>
+              <div class="relative z-10 flex justify-between">
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-black/80 text-purple-300 border border-purple-500/30">VISUAL · 海报与视频</span>
+                <span class="text-[10px] font-mono text-slate-400">#02</span>
               </div>
-              <div class="relative z-10 bg-black/70 backdrop-blur-md rounded-lg p-2.5 border border-white/10">
-                <div class="text-xs font-bold text-white">赛博风悬浮桌面计时 & 效率看板</div>
-                <div class="text-[10px] text-slate-400 mt-0.5">置顶透明悬浮 · 沉浸音效 · 双击即用</div>
+              <div class="relative z-10 bg-black/75 backdrop-blur-md p-2.5 rounded-lg border border-white/10">
+                <div class="text-xs font-bold text-white">赛博科技感商业海报 & 动态宣传片</div>
               </div>
             </div>
-
-            <h3 class="text-lg font-bold mb-2">高颜值桌面悬浮小工具</h3>
-            <p class="text-slate-400 text-xs leading-relaxed mb-6">
-              无需配置任何编程环境，打包为独立绿色软件。适合桌面搭配玩家、直播间背景装饰及高专注度学习/办公人群。
-            </p>
+            <p class="text-slate-400 text-xs leading-relaxed mb-5">适用于新品发布、活动预热、IP 视觉升级及短视频账号高点击率动态片头定制。</p>
           </div>
-          <button onclick="openModal('获取【高颜值桌面效率工具】同款')" class="w-full py-2.5 rounded-lg border border-white/10 hover:border-cyan-400/50 hover:bg-cyan-400/10 text-xs font-semibold transition">
-            获取同款 / 定制功能 →
+          <button onclick="openModal('咨询【案例02：AI商业海报与动态视频】')" class="w-full py-2.5 rounded-lg bg-white/[0.05] hover:bg-purple-400 hover:text-black text-xs font-bold transition">
+            预约海报 / 视频制作
           </button>
         </div>
 
-        <!-- 作品 3：内置品牌旗舰数据大屏 UI 预览图 -->
-        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group">
+        <!-- 案例 3 -->
+        <div class="spotlight-card rounded-2xl p-5 flex flex-col justify-between group">
           <div>
-            <div class="h-44 rounded-xl bg-[#070a12] border border-white/10 mb-5 relative overflow-hidden flex flex-col justify-between p-3.5">
-              <!-- 微缩官网数据波形预览 -->
-              <svg class="absolute inset-0 w-full h-full opacity-90 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <radialGradient id="g3" cx="50%" cy="25%" r="75%">
-                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.26"/>
-                    <stop offset="100%" stop-color="#070a12" stop-opacity="0"/>
-                  </radialGradient>
-                  <linearGradient id="waveFill" x1="0" y1="60" x2="0" y2="150" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.35"/>
-                    <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <rect width="360" height="180" fill="url(#g3)"/>
-                <!-- 模拟顶部三列数据卡 -->
-                <rect x="28" y="34" width="94" height="36" rx="6" fill="#0f172a" stroke="#10b981" stroke-opacity="0.35"/>
-                <rect x="133" y="34" width="94" height="36" rx="6" fill="#0f172a" stroke="#22d3ee" stroke-opacity="0.35"/>
-                <rect x="238" y="34" width="94" height="36" rx="6" fill="#0f172a" stroke="#818cf8" stroke-opacity="0.35"/>
-                <rect x="40" y="46" width="42" height="6" rx="3" fill="#34d399"/>
-                <rect x="145" y="46" width="52" height="6" rx="3" fill="#22d3ee"/>
-                <rect x="250" y="46" width="46" height="6" rx="3" fill="#a5b4fc"/>
-                <!-- 模拟平滑增长曲线 -->
-                <path d="M28 135 C80 130, 110 95, 165 102 C220 109, 265 72, 332 68 L332 150 L28 150 Z" fill="url(#waveFill)"/>
-                <path d="M28 135 C80 130, 110 95, 165 102 C220 109, 265 72, 332 68" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
-                <circle cx="332" cy="68" r="4" fill="#22d3ee"/>
+            <div class="h-44 rounded-xl bg-[#060911] border border-white/10 mb-5 relative overflow-hidden p-3.5 flex flex-col justify-between">
+              <svg class="absolute inset-0 w-full h-full opacity-90 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 360 180" fill="none">
+                <rect x="52" y="30" width="256" height="120" rx="14" fill="#091518" stroke="#34d399" stroke-opacity="0.45"/>
+                <text x="180" y="84" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-weight="bold" font-size="26" letter-spacing="2">AUTO.EXE</text>
+                <rect x="88" y="104" width="184" height="6" rx="3" fill="#1e293b"/>
+                <rect x="88" y="104" width="136" height="6" rx="3" fill="#34d399"/>
+                <text x="180" y="128" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="10">100% LOCAL · ZERO CLOUD RISK</text>
               </svg>
-
-              <div class="relative z-10 flex justify-between items-center">
-                <span class="text-[10px] font-mono px-2.5 py-0.5 rounded bg-black/70 backdrop-blur border border-emerald-500/30 text-emerald-300">Official Site</span>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-black/70 text-slate-300">NO.03</span>
+              <div class="relative z-10 flex justify-between">
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-black/80 text-emerald-300 border border-emerald-500/30">TOOL · 自动化软件</span>
+                <span class="text-[10px] font-mono text-slate-400">#03</span>
               </div>
-              <div class="relative z-10 bg-black/70 backdrop-blur-md rounded-lg p-2.5 border border-white/10">
-                <div class="text-xs font-bold text-white">工作室 / 品牌高定展示官网</div>
-                <div class="text-[10px] text-slate-400 mt-0.5">交互动效 · 多端自适应 · 免费全球加速</div>
+              <div class="relative z-10 bg-black/75 backdrop-blur-md p-2.5 rounded-lg border border-white/10">
+                <div class="text-xs font-bold text-white">桌面悬浮看板 & 批量文件处理神器</div>
               </div>
             </div>
-
-            <h3 class="text-lg font-bold mb-2">工作室 / 项目旗舰落地页</h3>
-            <p class="text-slate-400 text-xs leading-relaxed mb-6">
-              对标一线科技品牌视觉水准，24 小时内完成设计、代码生成与免费域名部署，瞬间拉高客户对你的专业信任感。
-            </p>
+            <p class="text-slate-400 text-xs leading-relaxed mb-5">打包为单文件绿色执行程序，一键解决批量改名、数据整理、屏幕监控等高频重复痛点。</p>
           </div>
-          <button onclick="openModal('预约【工作室旗舰官网】高定')" class="w-full py-2.5 rounded-lg border border-white/10 hover:border-cyan-400/50 hover:bg-cyan-400/10 text-xs font-semibold transition">
-            咨询高定方案 →
+          <button onclick="openModal('咨询【案例03：本地自动化小工具】')" class="w-full py-2.5 rounded-lg bg-white/[0.05] hover:bg-emerald-400 hover:text-black text-xs font-bold transition">
+            获取工具 / 定制功能
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 透明报价体系区 -->
+    <!-- 透明报价体系区（明确写清域名规则，绝不倒贴） -->
     <section id="pricing" class="mt-28">
       <div class="text-center max-w-2xl mx-auto mb-14">
-        <span class="text-cyan-400 font-mono text-xs tracking-widest uppercase">PRICING & DELIVERY</span>
-        <h2 class="text-2xl md:text-3xl font-bold mt-1">清晰透明的交付标准</h2>
-        <p class="text-slate-400 text-sm mt-2">支持闲鱼拍下自动发货，或添加主理人微信 1v1 沟通排单</p>
+        <div class="text-cyan-400 font-mono text-xs tracking-[0.25em] uppercase mb-2">TRANSPARENT PRICING</div>
+        <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight">清晰透明的交付与报价</h2>
+        <p class="text-slate-400 text-xs md:text-sm mt-2">支持闲鱼担保交易或微信直付，所有定制均提供完整源文件交付</p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-6">
-        <div class="glass-card rounded-2xl p-7 flex flex-col justify-between">
+        <!-- 档位 1 -->
+        <div class="spotlight-card rounded-2xl p-7 flex flex-col justify-between">
           <div>
-            <div class="text-xs font-mono text-slate-400 mb-2">STARTER · 同款源码包</div>
+            <div class="text-xs font-mono text-slate-400 mb-2">STARTER · 现成源码 / 工具包</div>
             <div class="text-3xl font-extrabold font-mono mb-4">¥19.9 <span class="text-xs font-normal text-slate-400">/ 套起</span></div>
-            <p class="text-xs text-slate-400 mb-6 pb-6 border-b border-white/10">适合想直接拿走视频同款网页源码、或学习 AI 提示词的同学，闲鱼 24 小时自动发货。</p>
+            <p class="text-xs text-slate-400 mb-6 pb-6 border-b border-white/10">适合直接获取视频同款网页源码、桌面小工具成品及高阶 AI 提示词，闲鱼 24 小时自动发货。</p>
             <ul class="space-y-3 text-xs text-slate-300 mb-8">
-              <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> 视频演示同款完整单文件源码</li>
-              <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> 附带保姆级文字/图片替换说明</li>
-              <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> 赠送同风格 AI 生成高阶提示词</li>
+              <li class="flex items-start gap-2"><span class="text-cyan-400">✓</span> <span>视频演示同款完整单文件源码 / 工具</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyan-400">✓</span> <span>附带图文修改说明，零基础可上手</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyan-400">✓</span> <span>赠送同系列视觉/代码 AI 提示词</span></li>
             </ul>
           </div>
-          <button onclick="openModal('闲鱼自助拍下同款源码（¥19.9）')" class="w-full py-3 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold transition">
-            前往闲鱼自动发货
+          <button onclick="openModal('闲鱼自助拍下同款源码/工具（¥19.9起）')" class="w-full py-3 rounded-xl bg-white/[0.07] hover:bg-white/[0.14] text-xs font-bold transition">
+            前往闲鱼自动拍下
           </button>
         </div>
 
-        <div class="glass-card rounded-2xl p-7 flex flex-col justify-between border-cyan-400/50 bg-gradient-to-b from-cyan-950/25 to-[#0f121a]/90">
+        <!-- 档位 2 -->
+        <div class="spotlight-card rounded-2xl p-7 flex flex-col justify-between border-cyan-400/50 bg-gradient-to-b from-cyan-950/30 to-[#0c0f18]/95">
           <div>
             <div class="flex justify-between items-center mb-2">
-              <span class="text-xs font-mono text-cyan-400 font-bold">PRO · 模板改版 + 免费部署</span>
-              <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-cyan-400 text-black font-bold">最受欢迎</span>
+              <span class="text-xs font-mono text-cyan-400 font-bold">PRO · 模板精改 / 商业海报视频</span>
+              <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-cyan-400 text-black font-bold">高性价比</span>
             </div>
-            <div class="text-3xl font-extrabold font-mono mb-4">¥199 <span class="text-xs font-normal text-slate-400">/ 页</span></div>
-            <p class="text-xs text-slate-400 mb-6 pb-6 border-b border-white/10">你只需提供文字和图片，我帮你全部替换调试好，并免费部署上线生成可直接打开的网址。</p>
+            <div class="text-3xl font-extrabold font-mono mb-4">¥199 <span class="text-xs font-normal text-slate-400">/ 项起</span></div>
+            <p class="text-xs text-slate-400 mb-6 pb-6 border-b border-white/10">适合个人名片网页精改代部署，或定制单张高定商业海报 / 15秒创意短视频。</p>
             <ul class="space-y-3 text-xs text-slate-200 mb-8">
-              <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> 任选作品库模板进行 1v1 深度替换</li>
-              <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> 手机端 + 电脑端双端完美自适应</li>
-              <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> 免费托管部署（赠送专属访问网址）</li>
-              <li class="flex items-center gap-2"><span class="text-cyan-400">✓</span> 包含 2 次细节文案与配色微调</li>
+              <li class="flex items-start gap-2"><span class="text-cyan-400">✓</span> <span>网页模版 1v1 深度替换文字/图片/联系方式</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyan-400">✓</span> <span>免费托管部署（赠送高速二级访问网址）</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyan-400">✓</span> <span>或定制单张 4K 商业海报 / 创意短片</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyan-400">✓</span> <span>包含 2 次细节文案与视觉微调</span></li>
             </ul>
           </div>
-          <button onclick="openModal('预约【模板改版 + 免费部署 ¥199】')" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-black text-xs font-bold hover:opacity-90 transition shadow-lg shadow-cyan-500/20">
+          <button onclick="openModal('预约【PRO 模板精改 / 视觉定制 ¥199起】')" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-black text-xs font-bold hover:brightness-110 transition shadow-lg shadow-cyan-500/20">
             立即预约排单
           </button>
         </div>
 
-        <div class="glass-card rounded-2xl p-7 flex flex-col justify-between">
+        <!-- 档位 3（写清独立域名费用规则，绝不倒贴） -->
+        <div class="spotlight-card rounded-2xl p-7 flex flex-col justify-between">
           <div>
-            <div class="text-xs font-mono text-purple-400 mb-2">CUSTOM · 全新深度定制</div>
+            <div class="text-xs font-mono text-purple-400 mb-2">CUSTOM · 全新旗舰官网 / 工具开发</div>
             <div class="text-3xl font-extrabold font-mono mb-4">¥499 <span class="text-xs font-normal text-slate-400">/ 起</span></div>
-            <p class="text-xs text-slate-400 mb-6 pb-6 border-b border-white/10">适合工作室品牌官网、复杂交互展示页面、或定制纯本地运行的小型提效工具（.exe）。</p>
+            <p class="text-xs text-slate-400 mb-6 pb-6 border-b border-white/10">适合品牌旗舰官网定制、成套视觉视频包装、或专属本地自动化桌面软件（`.exe`）开发。</p>
             <ul class="space-y-3 text-xs text-slate-300 mb-8">
-              <li class="flex items-center gap-2"><span class="text-purple-400">✓</span> 按你的具体业务场景从 0 设计制作</li>
-              <li class="flex items-center gap-2"><span class="text-purple-400">✓</span> 定制交互动效 / 本地文件自动化脚本</li>
-              <li class="flex items-center gap-2"><span class="text-purple-400">✓</span> 24 小时内出可交互预览 Demo</li>
-              <li class="flex items-center gap-2"><span class="text-purple-400">✓</span> 交付全部源代码与独立运行文件</li>
+              <li class="flex items-start gap-2"><span class="text-purple-400">✓</span> <span>按业务需求从 0 定制交互网页或本地工具</span></li>
+              <li class="flex items-start gap-2"><span class="text-purple-400">✓</span> <span>免费提供永久托管及二级域名（零服务器年费）</span></li>
+              <li class="flex items-start gap-2"><span class="text-purple-400">✓</span> <span>如需独立 `.com/.cn` 域名，按注册商实价另计（免费代配置解析）</span></li>
+              <li class="flex items-start gap-2"><span class="text-purple-400">✓</span> <span>交付全部源代码与独立可执行文件</span></li>
             </ul>
           </div>
-          <button onclick="openModal('咨询【全新深度定制 ¥499起】')" class="w-full py-3 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold transition">
+          <button onclick="openModal('咨询【CUSTOM 全新深度定制 ¥499起】')" class="w-full py-3 rounded-xl bg-white/[0.07] hover:bg-white/[0.14] text-xs font-bold transition">
             发需求评估报价
           </button>
         </div>
       </div>
     </section>
-
-    <!-- 极简合作流程 -->
-    <section id="workflow" class="mt-28">
-      <div class="glass-card rounded-3xl p-8 md:p-10">
-        <div class="text-center mb-10">
-          <span class="text-cyan-400 font-mono text-xs tracking-widest uppercase">WORKFLOW</span>
-          <h2 class="text-xl md:text-2xl font-bold mt-1">4 步极速交付流程</h2>
-        </div>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          <div>
-            <div class="w-10 h-10 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-mono font-bold flex items-center justify-center mx-auto mb-3">01</div>
-            <div class="text-sm font-bold mb-1">选定风格/发需求</div>
-            <div class="text-xs text-slate-400">挑中意模板或简述你的功能想法</div>
-          </div>
-          <div>
-            <div class="w-10 h-10 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-mono font-bold flex items-center justify-center mx-auto mb-3">02</div>
-            <div class="text-sm font-bold mb-1">确认报价与排期</div>
-            <div class="text-xs text-slate-400">闲鱼拍下或微信确认，不玩隐形消费</div>
-          </div>
-          <div>
-            <div class="w-10 h-10 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-mono font-bold flex items-center justify-center mx-auto mb-3">03</div>
-            <div class="text-sm font-bold mb-1">极速制作出预览</div>
-            <div class="text-xs text-slate-400">最快 30 分钟出在线可交互演示链接</div>
-          </div>
-          <div>
-            <div class="w-10 h-10 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-mono font-bold flex items-center justify-center mx-auto mb-3">04</div>
-            <div class="text-sm font-bold mb-1">确认满意交付源码</div>
-            <div class="text-xs text-slate-400">完成上线部署并发送全套源码文件</div>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <footer class="relative z-10 border-t border-white/5 py-10 text-center text-xs text-slate-500">
+  <footer class="relative z-10 border-t border-white/[0.06] py-10 text-center text-xs text-slate-500">
     <p>© 2026 林深用AI造物 · LINSHEN AI LAB · 小红书 / 微信视频号 / 闲鱼 全网同名</p>
   </footer>
 
-  <!-- 联系弹窗 -->
-  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm px-4">
-    <div class="glass-card max-w-md w-full rounded-2xl p-6 border border-cyan-500/30 relative">
+  <!-- 联系弹窗（一键复制 Linshen_ai + 唤醒微信搜索框） -->
+  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md px-4">
+    <div class="spotlight-card max-w-md w-full rounded-2xl p-6 border border-cyan-500/40 relative">
       <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">✕</button>
-      <div class="text-xs font-mono text-cyan-400 mb-1">LINSHEN AI LAB</div>
-      <h3 id="modalTitle" class="text-lg font-bold mb-3">联系主理人 · 林深用AI造物</h3>
+      <div class="text-[11px] font-mono text-cyan-400 tracking-widest mb-1">LINSHEN AI LAB</div>
+      <h3 id="modalTitle" class="text-lg font-bold mb-2.5">联系主理人 · 林深用AI造物</h3>
       <p class="text-xs text-slate-400 leading-relaxed mb-5">
-        点击下方按钮将自动复制微信号并跳转至微信加好友搜索框（若内置浏览器拦截跳转，请直接打开微信粘贴搜索）。
+        点击下方按钮将自动复制微信号并唤醒微信加好友界面（若小红书内置浏览器拦截跳转，请直接打开微信粘贴搜索）。
       </p>
 
       <div class="space-y-3 mb-4">
-        <div class="p-3.5 rounded-xl bg-black/60 border border-cyan-500/30 flex items-center justify-between">
+        <div class="p-3.5 rounded-xl bg-black/70 border border-cyan-500/35 flex items-center justify-between">
           <div>
-            <div class="text-[10px] text-cyan-400">主理人微信（添加备注：小红书）</div>
+            <div class="text-[10px] text-cyan-400">主理人微信（备注：小红书）</div>
             <div id="wxId" class="font-mono text-sm font-bold text-white mt-0.5">Linshen_ai</div>
           </div>
-          <button onclick="copyAndOpenWeChat(this)" class="px-3.5 py-2 rounded-lg bg-gradient-to-r from-cyan-400 to-indigo-500 text-black text-xs font-bold hover:opacity-90 transition shadow-md shadow-cyan-500/20">
+          <button onclick="copyAndOpenWeChat(this)" class="px-3.5 py-2 rounded-lg bg-gradient-to-r from-cyan-400 to-indigo-500 text-black text-xs font-bold hover:brightness-110 transition">
             复制并打开微信 →
           </button>
         </div>
 
-        <div class="p-3.5 rounded-xl bg-black/60 border border-white/10 flex items-center justify-between">
+        <div class="p-3.5 rounded-xl bg-black/70 border border-white/10 flex items-center justify-between">
           <div>
             <div class="text-[10px] text-slate-400">闲鱼店铺搜索（24h 自动发货）</div>
             <div id="xyId" class="font-mono text-sm font-bold text-white mt-0.5">林深用AI造物</div>
@@ -469,7 +464,7 @@
       </div>
 
       <div id="copyToast" class="hidden mb-4 px-3 py-2 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs text-center">
-        ✓ 已复制微信号 <span class="font-mono font-bold">Linshen_ai</span>，正在唤醒微信搜索框...
+        ✓ 已复制微信号 <span class="font-mono font-bold">Linshen_ai</span>，正在打开微信...
       </div>
 
       <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-white text-black font-bold text-xs hover:bg-cyan-300 transition">
@@ -479,6 +474,71 @@
   </div>
 
   <script>
+    // 鼠标卡片聚光灯追踪特效
+    document.querySelectorAll('.spotlight-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // 动态流光粒子网络背景
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles;
+
+    function initCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const count = Math.min(Math.floor(width / 22), 55);
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.5 + 0.6,
+        color: Math.random() > 0.5 ? 'rgba(34, 211, 238, 0.45)' : 'rgba(129, 140, 248, 0.45)'
+      }));
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dx = p.x - p2.x;
+          const dy = p.y - p2.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(99, 102, 241, ${0.12 * (1 - dist / 130)})`;
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateCanvas);
+    }
+
+    window.addEventListener('resize', initCanvas);
+    initCanvas();
+    animateCanvas();
+
+    // 弹窗与一键复制跳转微信逻辑
     function openModal(title) {
       document.getElementById('modalTitle').innerText = title;
       document.getElementById('copyToast').classList.add('hidden');
@@ -507,19 +567,15 @@
     function copyAndOpenWeChat(btn) {
       const wechatId = 'Linshen_ai';
       const toast = document.getElementById('copyToast');
-
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(wechatId).catch(() => fallbackCopy(wechatId));
       } else {
         fallbackCopy(wechatId);
       }
-
       const original = btn.innerText;
       btn.innerText = '已复制，跳转中...';
       toast.classList.remove('hidden');
-
       window.location.href = 'weixin://dl/addfriend';
-
       setTimeout(() => {
         btn.innerText = original;
         toast.innerHTML = '✓ 微信号 <span class="font-mono font-bold">Linshen_ai</span> 已复制，如未自动跳转请打开微信粘贴添加';
