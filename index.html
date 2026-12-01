@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>林深用AI造物 | LINSHEN AI LAB — 机构级 AI 视觉交互与自动化实验室</title>
+  <title>林深用AI造物 | LINSHEN AI LAB — 机构级 AI 视觉交互与全栈软件实验室</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,14 +45,16 @@
       transform: translateY(-2px);
     }
 
-    /* 无边框融合放大裁剪：彻底裁掉底部小字，饱满展示 3D LS 立体晶体 */
+    /* 完整保留 3D 晶体四角不切边，精准遮除底部文字并羽化融入纯黑底色 */
     .logo-crop {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 21%;
-      transform: scale(2.15);
+      object-position: 50% 16%;
+      transform: scale(1.38);
       mix-blend-mode: lighten;
+      -webkit-mask-image: radial-gradient(ellipse 68% 64% at 50% 48%, #000 62%, transparent 96%);
+      mask-image: radial-gradient(ellipse 68% 64% at 50% 48%, #000 62%, transparent 96%);
     }
   </style>
 </head>
@@ -63,9 +65,9 @@
   <!-- 极简顶部导航栏 -->
   <header class="sticky top-0 z-40 border-b border-white/[0.07] bg-[#06080c]/85 backdrop-blur-xl">
     <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3">
-        <!-- 无边框大尺寸 3D 晶体 Logo，与纯黑背景无缝融为一体 -->
-        <div class="w-11 h-11 overflow-hidden flex items-center justify-center shrink-0">
+      <a href="#" class="flex items-center gap-2.5">
+        <!-- 宽幅舒展比例无边框 3D 晶体 Logo -->
+        <div class="w-14 h-11 overflow-hidden flex items-center justify-center shrink-0">
           <img src="./logo.png" alt="林深用AI造物 Logo" class="logo-crop" />
         </div>
         <div class="flex items-center gap-2.5">
@@ -78,7 +80,7 @@
         <nav class="hidden md:flex items-center gap-6 text-xs text-slate-400 font-medium">
           <a href="#services" class="hover:text-white transition">业务矩阵</a>
           <a href="#works" class="hover:text-white transition">案例预览</a>
-          <a href="#pricing" class="hover:text-white transition">交付报价</a>
+          <a href="#pricing" class="hover:text-white transition">服务报价</a>
         </nav>
 
         <button onclick="openModal('联系主理人 · 林深用AI造物')" class="px-4 py-1.5 rounded-full bg-white text-black font-semibold text-xs hover:bg-sky-300 transition">
@@ -98,36 +100,36 @@
       </div>
 
       <h1 class="text-3xl sm:text-5xl md:text-[54px] font-extrabold tracking-tight text-white leading-[1.15] mb-6">
-        高定交互网页、商业视觉与本地自动化工具
+        高定交互官网、商业视觉与商城系统开发
       </h1>
 
       <p class="text-slate-400 text-sm sm:text-base md:text-lg leading-relaxed mb-10 max-w-2xl font-normal">
-        融合 Web3 级暗黑数字美学与 AI 全栈工程能力，为创作者、品牌方及高效能团队交付品牌官网、4K 商业海报/创意视频，以及纯本地运行的自动化桌面软件。
+        融合暗黑数字美学与 AI 全栈开发能力，为创作者、工作室及企业品牌交付高转化官网、4K 商业海报/宣传片、独立商城会员系统及本地自动化提效软件。
       </p>
 
       <!-- 三列硬核参数栏 -->
       <div class="grid grid-cols-3 gap-4 sm:gap-8 py-6 border-y border-white/[0.07] mb-10 max-w-xl">
         <div>
-          <div class="text-xl sm:text-2xl font-bold font-mono text-white">30m–24h</div>
-          <div class="text-[11px] text-slate-500 mt-1">闪电交付周期</div>
+          <div class="text-xl sm:text-2xl font-bold font-mono text-white">30m–72h</div>
+          <div class="text-[11px] text-slate-500 mt-1">敏捷交付周期</div>
         </div>
         <div>
           <div class="text-xl sm:text-2xl font-bold font-mono text-white">¥0 <span class="text-xs font-normal text-slate-400">/ 月</span></div>
-          <div class="text-[11px] text-slate-500 mt-1">边缘节点免费托管</div>
+          <div class="text-[11px] text-slate-500 mt-1">展示站边缘免费托管</div>
         </div>
         <div>
           <div class="text-xl sm:text-2xl font-bold font-mono text-white">100%</div>
-          <div class="text-[11px] text-slate-500 mt-1">完整源码 / 本地交付</div>
+          <div class="text-[11px] text-slate-500 mt-1">全套源码独立交付</div>
         </div>
       </div>
 
       <!-- 双按钮组 -->
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 max-w-md">
         <button onclick="openModal('预约定制 / 获取同款方案')" class="px-6 py-3.5 rounded-xl bg-white text-black font-bold text-sm hover:bg-slate-200 transition text-center">
-          微信直连 · 获取案例演示 →
+          微信直连 · 咨询定制方案 →
         </button>
         <a href="#pricing" class="px-6 py-3.5 rounded-xl bg-[#0b0e14] border border-white/12 text-slate-200 font-semibold text-sm hover:border-white/30 transition text-center">
-          查看服务报价
+          查看全系服务报价
         </a>
       </div>
     </section>
@@ -143,17 +145,17 @@
         <div class="inst-card rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between text-xs font-mono text-slate-500 mb-4">
-              <span class="text-sky-400">01 / WEB & UI</span>
-              <span>HTML5 · 响应式</span>
+              <span class="text-sky-400">01 / WEB & BRANDING</span>
+              <span>品牌官网 · 落地页</span>
             </div>
             <h3 class="text-lg font-bold text-white mb-2">品牌旗舰官网 & 创作者数字名片</h3>
             <p class="text-slate-400 text-xs leading-relaxed mb-6">
-              告别廉价套壳模板，定制具备暗黑极客美学与丝滑交互的品牌官网、项目落地页及个人作品集，支持多端自适应与免费托管上线。
+              告别廉价套壳模板，定制具备暗黑极客美学与丝滑交互的品牌官网、产品相册落地页及个人作品集，支持多端自适应与免费托管上线。
             </p>
           </div>
           <div class="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs">
             <span class="text-slate-500 font-mono">DELIVERY: 30MIN – 24H</span>
-            <button onclick="openModal('咨询【01. 官网与数字名片定制】')" class="text-sky-400 font-medium hover:underline">了解详情 →</button>
+            <button onclick="openModal('咨询【01. 品牌官网与数字名片】')" class="text-sky-400 font-medium hover:underline">了解详情 →</button>
           </div>
         </div>
 
@@ -161,11 +163,11 @@
           <div>
             <div class="flex items-center justify-between text-xs font-mono text-slate-500 mb-4">
               <span class="text-sky-400">02 / VISUAL & MOTION</span>
-              <span>4K 海报 · 动态短视频</span>
+              <span>4K 海报 · 产品宣传短片</span>
             </div>
-            <h3 class="text-lg font-bold text-white mb-2">商业级 AI 视觉海报 & 产品宣传短片</h3>
+            <h3 class="text-lg font-bold text-white mb-2">商业级 AI 视觉海报 & 动态宣传视频</h3>
             <p class="text-slate-400 text-xs leading-relaxed mb-6">
-              定制高辨识度品牌主视觉海报、小红书高点击吸睛封面、产品质感渲染图及 15–60 秒科技感动态宣传视频，用视觉直接提升转化。
+              定制高辨识度品牌主视觉海报、小红书高点击吸睛封面、产品质感渲染图及 15–60 秒科技感动态宣传视频，支持包月持续更新素材。
             </p>
           </div>
           <div class="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs">
@@ -177,40 +179,40 @@
         <div class="inst-card rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between text-xs font-mono text-slate-500 mb-4">
-              <span class="text-sky-400">03 / AUTOMATION</span>
-              <span>Windows .EXE · 本地脚本</span>
+              <span class="text-sky-400">03 / COMMERCE & MEMBER</span>
+              <span>独立商城 · 会员支付系统</span>
             </div>
-            <h3 class="text-lg font-bold text-white mb-2">本地自动化提效软件 & 桌面小工具</h3>
+            <h3 class="text-lg font-bold text-white mb-2">高端商业商城 / 会员体系全案开发</h3>
             <p class="text-slate-400 text-xs leading-relaxed mb-6">
-              把重复枯燥的电脑操作交给程序。定制文件批量整理、表格自动清洗、桌面悬浮效率看板等纯本地 `.exe` 工具，双击即用、数据零上传。
+              具备独立商品管理后台、多级会员权益与积分体系、订单核销及官方支付接口对接的完整商业系统，助力品牌实现私域闭环变现。
             </p>
           </div>
           <div class="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs">
-            <span class="text-slate-500 font-mono">ENV: 100% LOCAL</span>
-            <button onclick="openModal('咨询【03. 定制本地自动化工具】')" class="text-sky-400 font-medium hover:underline">评估需求 →</button>
+            <span class="text-slate-500 font-mono">FULL-STACK · CUSTOM</span>
+            <button onclick="openModal('咨询【03. 独立商城与会员系统开发】')" class="text-sky-400 font-medium hover:underline">评估方案 →</button>
           </div>
         </div>
 
         <div class="inst-card rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between text-xs font-mono text-slate-500 mb-4">
-              <span class="text-sky-400">04 / ASSETS</span>
-              <span>闲鱼 24h 自动发货</span>
+              <span class="text-sky-400">04 / AUTOMATION & ASSETS</span>
+              <span>本地 .EXE · 现成源码包</span>
             </div>
-            <h3 class="text-lg font-bold text-white mb-2">视频同款现成源码包 & 提示词库</h3>
+            <h3 class="text-lg font-bold text-white mb-2">本地自动化提效软件 & 同款源码资产</h3>
             <p class="text-slate-400 text-xs leading-relaxed mb-6">
-              小红书与视频号演示过的所有网页模板、桌面工具成品及商业级 AI 出图/写代码提示词，全部上架闲鱼自动发货，附带保姆级修改教程。
+              定制文件批量整理、表格自动清洗、桌面效率看板等纯本地 `.exe` 工具；视频演示同款源码与提示词包已上架闲鱼 24h 自动发货。
             </p>
           </div>
           <div class="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs">
             <span class="text-slate-500 font-mono">STORE: 林深用AI造物</span>
-            <button onclick="openModal('获取【04. 视频同款源码与提示词】')" class="text-sky-400 font-medium hover:underline">前往获取 →</button>
+            <button onclick="openModal('咨询【04. 自动化软件与同款源码】')" class="text-sky-400 font-medium hover:underline">前往获取 →</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 精选案例展示（带机构级冷青单色 UI 界面预览图） -->
+    <!-- 精选案例展示 -->
     <section id="works" class="mt-24 pt-12 border-t border-white/[0.06]">
       <div class="mb-10">
         <div class="text-[11px] font-mono text-sky-400 tracking-widest uppercase mb-1.5">SHOWCASE</div>
@@ -230,7 +232,6 @@
                   </radialGradient>
                 </defs>
                 <rect width="360" height="180" fill="url(#cardGlow1)"/>
-                <!-- 模拟浏览器顶部地址栏 -->
                 <rect x="20" y="14" width="320" height="152" rx="10" fill="#090d16" stroke="rgba(255,255,255,0.1)"/>
                 <line x1="20" y1="34" x2="340" y2="34" stroke="rgba(255,255,255,0.07)"/>
                 <circle cx="33" cy="24" r="2.5" fill="#475569"/>
@@ -238,13 +239,11 @@
                 <circle cx="51" cy="24" r="2.5" fill="#475569"/>
                 <rect x="125" y="19" width="110" height="10" rx="5" fill="rgba(56,189,248,0.12)"/>
                 <text x="180" y="26.5" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="6.5">linshen-ai.github.io</text>
-                <!-- 模拟名片内容区 -->
                 <circle cx="64" cy="70" r="18" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
                 <polygon points="64,61 72,66 72,74 64,79 56,74 56,66" stroke="#38bdf8" stroke-width="1.2" fill="rgba(56,189,248,0.2)"/>
                 <rect x="94" y="57" width="96" height="9" rx="4.5" fill="#f8fafc"/>
                 <rect x="94" y="72" width="142" height="6" rx="3" fill="#64748b"/>
                 <rect x="94" y="83" width="110" height="6" rx="3" fill="#334155"/>
-                <!-- 模拟底部数据格与CTA按钮 -->
                 <rect x="44" y="106" width="84" height="36" rx="6" fill="#0d1320" stroke="rgba(255,255,255,0.08)"/>
                 <text x="86" y="123" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-weight="bold" font-size="9">24H</text>
                 <text x="86" y="134" text-anchor="middle" fill="#64748b" font-size="6">FAST BUILD</text>
@@ -256,13 +255,13 @@
               </svg>
             </div>
             <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 mb-1.5">
-              <span class="text-sky-400">WEB · 数字名片</span>
+              <span class="text-sky-400">WEB · 品牌三件套</span>
               <span>#01</span>
             </div>
-            <h3 class="text-base font-bold text-white mb-1.5">暗黑极客个人主页 & 作品集</h3>
-            <p class="text-slate-400 text-xs leading-relaxed mb-5">集成作品展示、报价体系与一键拉起微信加好友功能，创作者与工作室接单名片。</p>
+            <h3 class="text-base font-bold text-white mb-1.5">暗黑极客品牌官网 & 视觉三件套</h3>
+            <p class="text-slate-400 text-xs leading-relaxed mb-5">集成作品相册、透明报价与一键拉起微信加好友功能，创作者与工作室高转化门面。</p>
           </div>
-          <button onclick="openModal('获取【案例01：暗黑极客个人主页】同款')" class="w-full py-2.5 rounded-lg border border-white/10 hover:border-sky-400/50 text-xs font-semibold text-slate-200 transition">
+          <button onclick="openModal('获取【案例01：暗黑极客品牌官网】同款')" class="w-full py-2.5 rounded-lg border border-white/10 hover:border-sky-400/50 text-xs font-semibold text-slate-200 transition">
             获取同款 / 定制改版
           </button>
         </div>
@@ -283,7 +282,6 @@
                   </linearGradient>
                 </defs>
                 <rect width="360" height="180" fill="url(#cardGlow2)"/>
-                <!-- 左侧海报画布框 -->
                 <rect x="24" y="18" width="112" height="144" rx="8" fill="#090d16" stroke="rgba(56,189,248,0.35)"/>
                 <circle cx="80" cy="68" r="24" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 2"/>
                 <polygon points="80,53 93,61 93,75 80,83 67,75 67,61" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.2"/>
@@ -291,13 +289,11 @@
                 <rect x="54" y="119" width="52" height="5" rx="2.5" fill="#64748b"/>
                 <rect x="48" y="136" width="64" height="14" rx="4" fill="rgba(56,189,248,0.15)"/>
                 <text x="80" y="145.5" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="6.5">4K POSTER</text>
-                <!-- 右侧动态视频波形与时间轴 -->
                 <rect x="150" y="18" width="186" height="92" rx="8" fill="#090d16" stroke="rgba(255,255,255,0.1)"/>
                 <path d="M162 88 C185 84, 200 52, 232 62 C264 72, 288 38, 324 34 L324 98 L162 98 Z" fill="url(#waveGrad)"/>
                 <path d="M162 88 C185 84, 200 52, 232 62 C264 72, 288 38, 324 34" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
                 <circle cx="324" cy="34" r="3.5" fill="#38bdf8"/>
                 <text x="164" y="34" fill="#94a3b8" font-family="monospace" font-size="7">RENDER · 60FPS</text>
-                <!-- 底部多轨剪辑条 -->
                 <rect x="150" y="120" width="186" height="42" rx="8" fill="#090d16" stroke="rgba(255,255,255,0.08)"/>
                 <rect x="162" y="130" width="110" height="7" rx="3.5" fill="rgba(56,189,248,0.45)"/>
                 <rect x="180" y="143" width="142" height="7" rx="3.5" fill="rgba(255,255,255,0.18)"/>
@@ -309,14 +305,14 @@
               <span>#02</span>
             </div>
             <h3 class="text-base font-bold text-white mb-1.5">赛博科技感商业海报 & 宣传视频</h3>
-            <p class="text-slate-400 text-xs leading-relaxed mb-5">适用于新品发布、活动预热、IP 视觉升级及短视频账号高点击率动态片头。</p>
+            <p class="text-slate-400 text-xs leading-relaxed mb-5">适用于新品发布、活动预热、IP 视觉升级及短视频账号高点击率动态展示片。</p>
           </div>
           <button onclick="openModal('咨询【案例02：AI商业海报与宣传视频】')" class="w-full py-2.5 rounded-lg border border-white/10 hover:border-sky-400/50 text-xs font-semibold text-slate-200 transition">
             预约海报 / 视频制作
           </button>
         </div>
 
-        <!-- 案例 3：本地自动化桌面软件控制台 UI 预览 -->
+        <!-- 案例 3：商业商城系统 & 自动化软件控制台 UI 预览 -->
         <div class="inst-card rounded-2xl p-5 flex flex-col justify-between group">
           <div>
             <div class="h-44 rounded-xl bg-[#05070b] border border-white/[0.08] mb-4 relative overflow-hidden flex flex-col justify-between p-3.5">
@@ -328,104 +324,119 @@
                   </radialGradient>
                 </defs>
                 <rect width="360" height="180" fill="url(#cardGlow3)"/>
-                <!-- 模拟独立桌面软件主窗体 -->
                 <rect x="28" y="18" width="304" height="144" rx="10" fill="#090d16" stroke="rgba(56,189,248,0.3)"/>
-                <rect x="44" y="32" width="120" height="18" rx="4" fill="rgba(56,189,248,0.12)"/>
-                <text x="104" y="43.5" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-weight="bold" font-size="8">LINSHEN_AUTO.EXE</text>
+                <rect x="44" y="32" width="136" height="18" rx="4" fill="rgba(56,189,248,0.12)"/>
+                <text x="112" y="43.5" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-weight="bold" font-size="7.5">COMMERCE & VIP ENGINE</text>
                 <rect x="256" y="32" width="60" height="18" rx="4" fill="rgba(255,255,255,0.06)"/>
-                <text x="286" y="43.5" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="7">LOCAL · v2.4</text>
-                <!-- 模拟批处理任务列表 -->
+                <text x="286" y="43.5" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="7">PRO · v3.0</text>
                 <rect x="44" y="62" width="272" height="22" rx="5" fill="#0d1320" stroke="rgba(255,255,255,0.06)"/>
                 <circle cx="57" cy="73" r="3" fill="#38bdf8"/>
-                <text x="68" y="75.5" fill="#e2e8f0" font-family="monospace" font-size="7.5">Batch_Rename_Assets [1,240 files]</text>
-                <text x="296" y="75.5" text-anchor="end" fill="#38bdf8" font-family="monospace" font-size="7.5">DONE</text>
+                <text x="68" y="75.5" fill="#e2e8f0" font-family="monospace" font-size="7.5">VIP_Membership_&_Payment_API</text>
+                <text x="296" y="75.5" text-anchor="end" fill="#38bdf8" font-family="monospace" font-size="7.5">ACTIVE</text>
 
                 <rect x="44" y="90" width="272" height="22" rx="5" fill="#0d1320" stroke="rgba(255,255,255,0.06)"/>
                 <circle cx="57" cy="101" r="3" fill="#38bdf8"/>
-                <text x="68" y="103.5" fill="#e2e8f0" font-family="monospace" font-size="7.5">Auto_Excel_Cleaner_Pro</text>
-                <text x="296" y="103.5" text-anchor="end" fill="#38bdf8" font-family="monospace" font-size="7.5">DONE</text>
+                <text x="68" y="103.5" fill="#e2e8f0" font-family="monospace" font-size="7.5">Local_Desktop_Automation.exe</text>
+                <text x="296" y="103.5" text-anchor="end" fill="#38bdf8" font-family="monospace" font-size="7.5">READY</text>
 
-                <!-- 底部总进度条 -->
                 <rect x="44" y="126" width="272" height="8" rx="4" fill="#1e293b"/>
-                <rect x="44" y="126" width="228" height="8" rx="4" fill="#38bdf8"/>
-                <text x="44" y="148" fill="#64748b" font-family="monospace" font-size="6.8">STATUS: 100% OFFLINE · ZERO CLOUD UPLOAD</text>
+                <rect x="44" y="126" width="238" height="8" rx="4" fill="#38bdf8"/>
+                <text x="44" y="148" fill="#64748b" font-family="monospace" font-size="6.8">FULL-STACK SOURCE CODE · INDEPENDENT DEPLOYMENT</text>
               </svg>
             </div>
             <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 mb-1.5">
-              <span class="text-sky-400">TOOL · 自动化软件</span>
+              <span class="text-sky-400">SYSTEM · 商城 / 自动化</span>
               <span>#03</span>
             </div>
-            <h3 class="text-base font-bold text-white mb-1.5">桌面悬浮看板 & 批量文件处理神器</h3>
-            <p class="text-slate-400 text-xs leading-relaxed mb-5">打包为单文件绿色执行程序，一键解决批量改名、数据整理等高频重复痛点。</p>
+            <h3 class="text-base font-bold text-white mb-1.5">独立商业商城系统 & 自动化提效工具</h3>
+            <p class="text-slate-400 text-xs leading-relaxed mb-5">支持会员权益分级、支付对接与完整后台管理，及纯本地运行桌面提效软件。</p>
           </div>
-          <button onclick="openModal('咨询【案例03：本地自动化小工具】')" class="w-full py-2.5 rounded-lg border border-white/10 hover:border-sky-400/50 text-xs font-semibold text-slate-200 transition">
-            获取工具 / 定制功能
+          <button onclick="openModal('咨询【案例03：商业商城/会员/自动化开发】')" class="w-full py-2.5 rounded-lg border border-white/10 hover:border-sky-400/50 text-xs font-semibold text-slate-200 transition">
+            咨询系统开发方案
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 透明报价体系（¥29.9起 / ¥299起 / ¥699起） -->
+    <!-- 4 档透明报价体系（¥29.9起 / ¥399 / ¥799-999 / ¥2980起） -->
     <section id="pricing" class="mt-24 pt-12 border-t border-white/[0.06]">
       <div class="mb-10">
-        <div class="text-[11px] font-mono text-sky-400 tracking-widest uppercase mb-1.5">PRICING</div>
-        <h2 class="text-2xl md:text-3xl font-bold text-white tracking-tight">清晰透明的服务报价</h2>
+        <div class="text-[11px] font-mono text-sky-400 tracking-widest uppercase mb-1.5">PRICING MATRIX</div>
+        <h2 class="text-2xl md:text-3xl font-bold text-white tracking-tight">清晰透明的套餐与全案报价</h2>
         <p class="text-slate-400 text-xs md:text-sm mt-2">支持闲鱼担保交易或微信直付，所有定制项目均交付完整源文件</p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-5">
-        <!-- 档位 1 -->
-        <div class="inst-card rounded-2xl p-6 flex flex-col justify-between">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- 档位 1：闲鱼自动发货引流款 -->
+        <div class="inst-card rounded-2xl p-5 flex flex-col justify-between">
           <div>
-            <div class="text-xs font-mono text-slate-400 mb-2">STARTER · 同款源码 / 工具包</div>
-            <div class="text-3xl font-extrabold font-mono text-white mb-4">¥29.9 <span class="text-xs font-normal text-slate-500">/ 套起</span></div>
-            <p class="text-xs text-slate-400 mb-6 pb-6 border-b border-white/[0.07]">视频演示同款网页源码、现成桌面小工具及商业级 AI 提示词，闲鱼 24h 自动发货。</p>
-            <ul class="space-y-2.5 text-xs text-slate-300 mb-8">
-              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>完整单文件源码 / 可执行工具</span></li>
-              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>附带图文修改说明，零基础可上手</span></li>
-              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>赠送同风格 AI 生成高阶提示词</span></li>
+            <div class="text-[11px] font-mono text-slate-400 mb-2">STARTER · 源码 / 工具包</div>
+            <div class="text-2xl xl:text-3xl font-extrabold font-mono text-white mb-3">¥29.9 <span class="text-xs font-normal text-slate-500">/ 套起</span></div>
+            <p class="text-xs text-slate-400 mb-5 pb-5 border-b border-white/[0.07]">视频同款单文件网页源码、现成桌面提效工具及商业级 AI 提示词，闲鱼 24h 自动发货。</p>
+            <ul class="space-y-2.5 text-xs text-slate-300 mb-7">
+              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>完整单文件源码 / 可执行程序</span></li>
+              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>附带图文修改指南，零基础可用</span></li>
+              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>赠送同系列出图/代码高阶提示词</span></li>
             </ul>
           </div>
-          <button onclick="openModal('闲鱼拍下同款源码/工具（¥29.9起）')" class="w-full py-3 rounded-xl border border-white/12 hover:border-white/30 text-xs font-bold text-white transition">
-            前往闲鱼自动拍下
+          <button onclick="openModal('闲鱼自动拍下同款源码/工具（¥29.9起）')" class="w-full py-2.5 rounded-xl border border-white/12 hover:border-white/30 text-xs font-bold text-white transition">
+            前往闲鱼自动发货
           </button>
         </div>
 
-        <!-- 档位 2 -->
-        <div class="inst-card rounded-2xl p-6 flex flex-col justify-between border-sky-400/40">
+        <!-- 档位 2：品牌三件套 · 体验版 -->
+        <div class="inst-card rounded-2xl p-5 flex flex-col justify-between">
           <div>
-            <div class="flex justify-between items-center mb-2">
-              <span class="text-xs font-mono text-sky-400 font-semibold">PRO · 模板精改 / 商业海报视频</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-400/15 text-sky-300">POPULAR</span>
-            </div>
-            <div class="text-3xl font-extrabold font-mono text-white mb-4">¥299 <span class="text-xs font-normal text-slate-500">/ 项起</span></div>
-            <p class="text-xs text-slate-400 mb-6 pb-6 border-b border-white/[0.07]">个人主页/数字名片精改代部署，或定制单张 4K 商业海报 / 15 秒创意短视频。</p>
-            <ul class="space-y-2.5 text-xs text-slate-200 mb-8">
-              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>选定模版 1v1 深度替换文字/图片/联系方式</span></li>
-              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>免费托管上线（赠送高速二级访问链接）</span></li>
-              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>或定制 4K 商业主视觉海报 / 动态短片</span></li>
-              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>包含 2 次细节文案与视觉微调</span></li>
+            <div class="text-[11px] font-mono text-slate-400 mb-2">LITE · 品牌三件套体验版</div>
+            <div class="text-2xl xl:text-3xl font-extrabold font-mono text-white mb-3">¥399 <span class="text-xs font-normal text-slate-500">/ 套</span></div>
+            <p class="text-xs text-slate-400 mb-5 pb-5 border-b border-white/[0.07]">个体户与个人 IP 极速冷启动，一站式搞定展示页 + 宣传海报 + 动态短片。</p>
+            <ul class="space-y-2.5 text-xs text-slate-300 mb-7">
+              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>高定展示落地页（赠二级访问网址）</span></li>
+              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>2 张 4K 商业主视觉宣传海报</span></li>
+              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>1 条 15s 科技感动态展示短片</span></li>
+              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>交付完整源文件，含 2 次免费微调</span></li>
             </ul>
           </div>
-          <button onclick="openModal('预约【PRO 模板精改 / 视觉定制 ¥299起】')" class="w-full py-3 rounded-xl bg-white text-black text-xs font-bold hover:bg-sky-300 transition">
+          <button onclick="openModal('预约【品牌三件套·体验版 ¥399】')" class="w-full py-2.5 rounded-xl border border-white/12 hover:border-white/30 text-xs font-bold text-white transition">
+            预约体验套餐
+          </button>
+        </div>
+
+        <!-- 档位 3：主推旗舰全案（支持 ¥1299/月 素材包月复购） -->
+        <div class="inst-card rounded-2xl p-5 flex flex-col justify-between border-sky-400/50 bg-[#0d121b]">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-[11px] font-mono text-sky-400 font-semibold">PRO · 品牌全案主推</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-400/15 text-sky-300">RECOMMEND</span>
+            </div>
+            <div class="text-2xl xl:text-3xl font-extrabold font-mono text-white mb-3">¥799–999</div>
+            <p class="text-xs text-slate-400 mb-5 pb-5 border-b border-white/[0.07]">多板块品牌官网 + 成套商业海报短视频，可选 <span class="text-sky-300 font-mono">¥1,299/月</span> 持续更新视觉素材。</p>
+            <ul class="space-y-2.5 text-xs text-slate-200 mb-7">
+              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>多板块品牌展示官网（相册/表单/加微）</span></li>
+              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>4 套 4K 商业海报 + 2 条产品宣传视频</span></li>
+              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>免费永久托管（独立域名按实价代配）</span></li>
+              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>赠送 1 对 1 教学，教你自己随时改内容</span></li>
+            </ul>
+          </div>
+          <button onclick="openModal('预约【品牌全案·主推旗舰版 ¥799-999】')" class="w-full py-2.5 rounded-xl bg-white text-black text-xs font-bold hover:bg-sky-300 transition">
             立即预约排单
           </button>
         </div>
 
-        <!-- 档位 3 -->
-        <div class="inst-card rounded-2xl p-6 flex flex-col justify-between">
+        <!-- 档位 4：高端商业系统定制（商城 / 会员 / 支付 / 软件） -->
+        <div class="inst-card rounded-2xl p-5 flex flex-col justify-between">
           <div>
-            <div class="text-xs font-mono text-slate-400 mb-2">CUSTOM · 旗舰官网 / 自动化全案</div>
-            <div class="text-3xl font-extrabold font-mono text-white mb-4">¥699 <span class="text-xs font-normal text-slate-500">/ 起</span></div>
-            <p class="text-xs text-slate-400 mb-6 pb-6 border-b border-white/[0.07]">按品牌调性从 0 定制交互官网、成套视觉视频包装，或专属本地 `.exe` 自动化软件开发。</p>
-            <ul class="space-y-2.5 text-xs text-slate-300 mb-8">
-              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>按具体业务需求从 0 定制设计与开发</span></li>
-              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>免费提供边缘节点永久托管（零服务器年费）</span></li>
-              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>如需独立 `.com/.cn` 域名，按注册商实价另计（免费代配置）</span></li>
-              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>交付全部源代码与独立可执行文件</span></li>
+            <div class="text-[11px] font-mono text-sky-400 mb-2">ENTERPRISE · 高端定制</div>
+            <div class="text-2xl xl:text-3xl font-extrabold font-mono text-white mb-3">¥2,980 <span class="text-xs font-normal text-slate-500">/ 起</span></div>
+            <p class="text-xs text-slate-400 mb-5 pb-5 border-b border-white/[0.07]">带独立后台的电商商城、会员积分体系、官方支付对接或企业级自动化软件开发。</p>
+            <ul class="space-y-2.5 text-xs text-slate-300 mb-7">
+              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>独立商业商城 / 会员等级 / 核销后台</span></li>
+              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>支持微信/支付宝官方商户号支付对接</span></li>
+              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>服务器与独立域名按客户实名实价代配</span></li>
+              <li class="flex items-start gap-2"><span class="text-sky-400">✓</span> <span>交付完整前后端源码及部署文档</span></li>
             </ul>
           </div>
-          <button onclick="openModal('咨询【CUSTOM 全新深度定制 ¥699起】')" class="w-full py-3 rounded-xl border border-white/12 hover:border-white/30 text-xs font-bold text-white transition">
+          <button onclick="openModal('咨询【高端定制：商城/会员/系统开发 ¥2980起】')" class="w-full py-2.5 rounded-xl border border-white/12 hover:border-white/30 text-xs font-bold text-white transition">
             发需求评估报价
           </button>
         </div>
